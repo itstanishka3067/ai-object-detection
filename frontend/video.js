@@ -9,7 +9,7 @@ var aiEnabled = false;
 var fps = 16;
 
 /* Setting up the constraint */
-var facingMode = "environment"; // Can be 'user' or 'environment' to access back or front camera (NEAT!)
+var facingMode = "user"; // Changed to 'user' to ensure it works on laptops/PCs
 var constraints = {
     audio: false,
     video: {
@@ -25,6 +25,9 @@ function camera() {
         navigator.mediaDevices.getUserMedia(constraints).then(function (stream) {
             cameraAvailable = true;
             video.srcObject = stream;
+            video.onloadedmetadata = () => {
+                video.play();
+            };
         }).catch(function (err) {
             cameraAvailable = false;
             if (modelIsLoaded) {

@@ -1,45 +1,50 @@
-# VisionAI™ - Browser-Based Object Detection
+# VisionAI™ - Browser-Based AI Object Detection
 
-![Status](https://img.shields.io/badge/Status-Active-brightgreen) ![Version](https://img.shields.io/badge/Version-1.0.0-blue)
+![Status](https://img.shields.io/badge/Status-Active-brightgreen) ![Version](https://img.shields.io/badge/Version-1.0.0-blue) ![Author](https://img.shields.io/badge/Author-Tanishka%20Raj-purple)
 
-VisionAI™ is a high-performance, privacy-first web application that utilizes edge-computing to perform real-time object detection directly within your web browser. Built to ensure complete data security, the application streams media from your device's camera and executes complex neural network inferences locally without any backend processing.
+VisionAI™ is a high-performance, privacy-first web application that uses browser-side machine learning to perform **real-time object detection** directly in your browser — no backend processing, no data leaves your device.
 
-## 🚀 Key Engineering Features
+## 👩‍💻 Author
+**Tanishka Raj**  
+Developed as an academic and professional project to demonstrate client-side machine learning, real-time computer vision, and modern SPA architecture using vanilla JavaScript and TensorFlow.js.
 
-- **Zero-Trust Architecture:** 100% client-side inference guarantees that no media streams or metadata ever leave the host device.
-- **Hardware Acceleration:** Leverages TensorFlow.js (via `ml5.js`) to utilize WebGL for rapid matrix multiplications.
-- **Dynamic Optimization:** Built-in RequestAnimationFrame throttling allows users to adjust target frame rates (FPS) to optimize GPU/CPU consumption.
-- **Multi-Class Detection:** Powered by the robust COCO-SSD architecture, capable of identifying up to 80 simultaneous object classes.
+## 🚀 Key Features
+
+- **Zero-Trust Architecture:** 100% client-side inference — no media streams or metadata ever leave the host device.
+- **Hardware Acceleration:** Leverages TensorFlow.js (via `ml5.js`) with WebGL for rapid GPU-accelerated inference.
+- **Dynamic FPS Control:** Adjust target frame rate to optimize GPU/CPU usage on any device.
+- **Multi-Class Detection:** Powered by COCO-SSD — detects up to 80 object classes simultaneously.
+- **Dark/Light Mode:** Persistent theme switching via `localStorage`.
 
 ## 🛠️ Technology Stack
 
-- **Frontend:** Vanilla JavaScript, HTML5 Canvas API, CSS3 Variables (SPA Architecture)
-- **Machine Learning:** `ml5.js`, TensorFlow.js, COCO-SSD Model
-- **Backend:** Python 3 (built-in `http.server` for lightweight live deployment)
+| Layer | Technology |
+|-------|-----------|
+| Frontend | Vanilla JS, HTML5 Canvas API, CSS3 Variables |
+| Machine Learning | ml5.js, TensorFlow.js, COCO-SSD |
+| Backend (local dev) | Node.js, Express (static file server only) |
 
 ## 📦 Getting Started
 
 ### Prerequisites
-- Python 3 installed on your local machine.
+- [Node.js](https://nodejs.org/) installed on your machine.
 
-### Installation & Execution
-You can easily spin up the environment using the native Windows Management script provided.
+### Run the Project
 
 ```cmd
-:: Start the server and automatically open the browser
+:: Start server and open browser automatically
 manage.bat start
 
-:: Check if the server is running
+:: Check server status
 manage.bat status
 
-:: Stop the server safely
+:: Stop the server
 manage.bat stop
 ```
 
-## 👩‍💻 Author
-**Tanishka Raj**
-Developed as a professional engineering project to demonstrate client-side machine learning capabilities, fluid UI/UX design, and zero-trust data architectures.
+The app will open at **http://localhost:8080**
 
 ## 📄 Credits & Libraries
-- [ml5.js](https://ml5js.org/) for the Machine Learning framework wrapper.
-- Inter Font by Google Fonts.
+- [ml5.js](https://ml5js.org/) — Machine Learning framework wrapper for TensorFlow.js
+- [Inter Font](https://fonts.google.com/specimen/Inter) by Google Fonts
+- [COCO-SSD](https://github.com/tensorflow/tfjs-models/tree/master/coco-ssd) — Pre-trained object detection model
