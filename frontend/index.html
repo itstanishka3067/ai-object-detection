@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>AI Based Object Detection</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/ml5@0.12.2/dist/ml5.min.js" type="text/javascript"></script>
+</head>
+
+<body>
+  <div class="app-layout">
+    <!-- Professional Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+            <path d="M2 12h20"></path>
+          </svg>
+          <span class="logo-text">VisionAI&trade;</span>
+        </div>
+      </div>
+      
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link active" onclick="navigateTo('home')">Detection Module</a></li>
+        <li><a href="#" class="nav-link" onclick="navigateTo('about')">Project Info</a></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="theme-toggle-wrapper">
+          <span class="theme-label">Light</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="themeToggle" checked>
+            <span class="slider"></span>
+          </label>
+          <span class="theme-label">Dark</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="content-area">
+      <div class="app-container">
+        
+        <!-- HOME PAGE -->
+        <div id="home-page" class="page-view active">
+          <header class="app-header">
+            <h1>AI Based Object Detection</h1>
+            <p class="subtitle">The webcam module below detects objects that are within view, try it out by pointing your camera at different objects.</p>
+            <p class="note">Note: All data is processed locally within the browser and no data is sent to a server.</p>
+          </header>
+
+          <div class="main-content">
+            <div id="loadingText" class="loading-container">
+              <div class="spinner"></div>
+              <p>Loading AI Model...</p>
+            </div>
+
+            <div class="video-section">
+              <!-- Hidden video element required for ml5 -->
+              <video playsinline autoplay muted id="video"></video>
+              
+              <!-- Visible canvas -->
+              <div class="canvas-wrapper">
+                <canvas id="c1"></canvas>
+              </div>
+            </div>
+
+            <!-- Settings Controls (Minimal) -->
+            <div class="controls-area">
+              <div class="control-group">
+                <label>AI Detection</label>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="ai" disabled>
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="control-group">
+                <label>FPS: <span id="fps-display">50</span></label>
+                <input type="range" id="fps" min="1" max="60" value="50" oninput="document.getElementById('fps-display').innerText = this.value">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div id="about-page" class="page-view" style="display: none;">
+          <header class="app-header">
+            <h1>Engineering Documentation</h1>
+            <p class="subtitle">Comprehensive overview of system architecture, capabilities, and performance</p>
+          </header>
+          
+          <div class="about-content" style="display: flex; flex-direction: column; gap: 2rem; align-items: center;">
+            
+            <div class="about-card">
+              <h3>Executive Summary</h3>
+              <p>VisionAI&trade; is an enterprise-grade, browser-based computer vision application designed to deliver real-time object detection capabilities. By executing complex machine learning inferences directly within the client's browser, the application bypasses the need for costly backend infrastructure, reduces latency to near-zero, and guarantees absolute data privacy.</p>
+            </div>
+
+            <div class="about-card">
+              <h3>Machine Learning Architecture</h3>
+              <p>The core detection engine is powered by the <strong>COCO-SSD</strong> (Common Objects in Context - Single Shot MultiBox Detector) model. This architecture is specifically optimized for high-speed, multi-object recognition.</p>
+              <ul class="feature-list">
+                <li><strong>TensorFlow.js Integration:</strong> The model is loaded via <code>ml5.js</code>, which acts as a high-level wrapper over TensorFlow.js, allowing the model to utilize hardware-accelerated WebGL operations for rapid matrix multiplications.</li>
+                <li><strong>Object Vocabulary:</strong> The pre-trained COCO dataset is capable of identifying and classifying 80 distinct classes of everyday objects simultaneously, calculating both bounding box coordinates and classification confidence metrics.</li>
+                <li><strong>Client-Side Inference:</strong> All neural network weights are downloaded upon initialization and cached locally. Every frame captured by the media stream is converted to a tensor and processed natively on the user's GPU or CPU.</li>
+              </ul>
+            </div>
+
+            <div class="about-card">
+              <h3>Privacy &amp; Security Protocol</h3>
+              <p>A fundamental design pillar of this application is its commitment to zero-trust data handling and stringent privacy enforcement.</p>
+              <ul class="feature-list">
+                <li><strong>Zero Data Exfiltration:</strong> Because all inference occurs client-side, the webcam media stream never leaves the device. No images, video frames, or metadata are transmitted to external servers.</li>
+                <li><strong>Local Media Handling:</strong> The browser's native <code>navigator.mediaDevices.getUserMedia</code> API is utilized within a strictly sandboxed environment. Permission is explicitly requested, and the stream is immediately terminated when not actively consumed by the canvas context.</li>
+              </ul>
+            </div>
+
+            <div class="about-card">
+              <h3>Performance &amp; Optimization</h3>
+              <p>Real-time video processing is highly resource-intensive. The application employs several optimization strategies to maintain a stable runtime environment.</p>
+              <ul class="feature-list">
+                <li><strong>Dynamic Frame Throttling:</strong> A custom interval loop manages the detection cycle. Users can manually adjust the Framerate (FPS) slider, dictating how frequently the <code>requestAnimationFrame</code> loop invokes the object detector. This allows low-end devices to conserve CPU/GPU cycles and battery life.</li>
+                <li><strong>Offscreen Canvas Rendering:</strong> The raw video feed is kept hidden. Instead, image data is actively painted onto a lightweight HTML5 <code>&lt;canvas&gt;</code> element, enabling the synchronous drawing of bounding boxes and textual metadata without invoking heavy DOM reflows.</li>
+              </ul>
+            </div>
+
+            <div class="about-card">
+              <h3>UI/UX Architecture</h3>
+              <p>The application is built as a highly responsive Single Page Application (SPA), emphasizing a modern, minimalist aesthetic.</p>
+              <ul class="feature-list">
+                <li><strong>State Management:</strong> Page navigation and module activation are controlled via vanilla JavaScript DOM manipulation, ensuring instantaneous view switching without network latency.</li>
+                <li><strong>Adaptive Design System:</strong> The interface utilizes CSS variables for scalable token management. The application supports dynamic Light and Dark modes, leveraging <code>localStorage</code> to persist user preferences across sessions.</li>
+                <li><strong>Responsive Fluidity:</strong> Flexbox layouts and dynamic viewport calculations guarantee that the canvas stream and control interfaces adapt seamlessly across desktop monitors, tablets, and mobile devices.</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    var modelIsLoaded = false;
+    const objectDetector = ml5.objectDetector('cocossd', {}, modelLoaded);
+
+    function modelLoaded() {
+      console.log("Model Loaded!");
+      modelIsLoaded = true;
+    }
+
+    // Navigation Logic
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-view').forEach(page => {
+        page.style.display = 'none';
+      });
+      document.getElementById(pageId + '-page').style.display = 'block';
+      
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+      });
+      event.target.classList.add('active');
+    }
+
+    // Theme toggling logic
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    
+    const currentTheme = localStorage.getItem('theme');
+    if (currentTheme === 'light') {
+      root.setAttribute('data-theme', 'light');
+      themeToggle.checked = false;
+    } else {
+      root.setAttribute('data-theme', 'dark');
+    }
+
+    themeToggle.addEventListener('change', function(e) {
+      if (e.target.checked) {
+        root.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      } else {
+        root.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      }
+    });
+  </script>
+  <script src="video.js"></script>
+</body>
+
+</html>
